@@ -1,6 +1,6 @@
 import pytest
 import json
-from API_Full_Prashanth.utils.api_client import APIClient
+from API_Testing_Prashanth.utils.api_client import APIClient
 import uuid
 
 @pytest.fixture(scope="module")
