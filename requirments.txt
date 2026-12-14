@@ -1,0 +1,4 @@
+#talks about the basic things requires to run the test.
+pytest
+requests
+pytest-html
