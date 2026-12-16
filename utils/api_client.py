@@ -2,28 +2,43 @@ import requests
 
 class APIClient:
     BASE_URL = "https://jsonplaceholder.typicode.com"
+    TIMEOUT = 10
 
     def __init__(self):
-        self.headers = {
-            "Content-Type": "application/json"
-        }
+        self.session = requests.Session()
+
+        self.session.headers.update({
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        })
 
     def get(self, endpoint, params=None):
         url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
-        response = requests.get(url,headers=self.headers, params=params, timeout=10)
+        response = self.session.get(
+            url,
+            params=params,
+            timeout=self.TIMEOUT)
         return response
 
     def post(self, endpoint, data):
             url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
-            response = requests.post(url,headers=self.headers, json=data,  timeout=10)
+            response = self.session.post(
+            url,
+            json=data,
+            timeout=self.TIMEOUT)
             return response
 
     def put(self, endpoint, data):
                 url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
-                response = requests.put(url,headers=self.headers, json=data,  timeout=10)
+                response = self.session.put(
+                url,
+                json=data,
+                timeout=self.TIMEOUT)
                 return response
 
     def delete(self, endpoint):
             url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
-            response = requests.delete(url,headers=self.headers,  timeout=10)
+            response = self.session.delete(
+            url,
+            timeout=self.TIMEOUT)
             return response

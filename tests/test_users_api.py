@@ -1,11 +1,11 @@
-import pytest
+#import pytest
 import json
 from utils.api_client import APIClient
 import uuid
 
-@pytest.fixture(scope="module")
-def api_client():
-    return APIClient()
+#@pytest.fixture(scope="module") - this client usage is replaced in conftest.
+#def api_client():
+    #return APIClient()
 
 def test_get_users(api_client):
     response_get = api_client.get("users")

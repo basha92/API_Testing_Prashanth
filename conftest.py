@@ -23,3 +23,15 @@ def load_test_data():
     with open(json_file_path, "r") as file:
         data = json.load(file)
     return data
+
+
+@pytest.fixture(scope="session")
+def api_client():
+    from utils.api_client import APIClient
+
+    client = APIClient()
+
+    yield client
+
+    client.session.close()
+
