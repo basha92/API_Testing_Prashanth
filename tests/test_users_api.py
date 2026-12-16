@@ -72,6 +72,9 @@ def test_update_users(api_client, load_test_data):
    #vaidation
    #assert response_post.json()['name'] == 'Prasanth'
    assert put_data["name"] == "Prasanth K"
+   assert put_data["username"] == "qa user"
+   assert put_data["email"] == unique_email
+   assert put_data["id"] == 1
 
 def test_delete_users(api_client):
     response_delete = api_client.delete("users/1")

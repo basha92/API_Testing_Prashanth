@@ -21,24 +21,36 @@ class APIClient:
         return response
 
     def post(self, endpoint, data):
-            url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
-            response = self.session.post(
+        url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
+        response = self.session.post(
             url,
             json=data,
             timeout=self.TIMEOUT)
-            return response
+        return response
 
     def put(self, endpoint, data):
-                url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
-                response = self.session.put(
-                url,
-                json=data,
-                timeout=self.TIMEOUT)
-                return response
+        url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
+        response = self.session.put(
+            url,
+            json=data,
+            timeout=self.TIMEOUT)
+        return response
 
     def delete(self, endpoint):
-            url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
-            response = self.session.delete(
+        url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
+        response = self.session.delete(
             url,
             timeout=self.TIMEOUT)
-            return response
+        return response
+
+    #day 26
+    def patch(self, endpoint, data):
+        url = f"{self.BASE_URL}/{endpoint}"
+
+        response = self.session.patch(
+            url,
+            json=data,
+            timeout=self.TIMEOUT
+        )
+
+        return response
