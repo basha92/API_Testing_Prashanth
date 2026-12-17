@@ -12,11 +12,12 @@ class APIClient:
             "Accept": "application/json"
         })
 
-    def get(self, endpoint, params=None):
+    def get(self, endpoint, params=None, headers=None):
         url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
         response = self.session.get(
             url,
             params=params,
+            headers=headers,
             timeout=self.TIMEOUT)
         return response
 
@@ -43,7 +44,7 @@ class APIClient:
             timeout=self.TIMEOUT)
         return response
 
-    #day 26
+    #day 26 - patch
     def patch(self, endpoint, data):
         url = f"{self.BASE_URL}/{endpoint}"
 
