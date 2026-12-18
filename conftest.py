@@ -1,7 +1,10 @@
-﻿import json
+﻿import os
+import json
 import pytest
+
 from datetime import datetime
 from pathlib import Path
+from utils.api_client import APIClient
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
@@ -27,9 +30,36 @@ def load_test_data():
 
 @pytest.fixture(scope="session")
 def api_client():
-    from utils.api_client import APIClient
+    #from utils.api_client import APIClient
 
-    client = APIClient()
+    client = APIClient(base_url="https://jsonplaceholder.typicode.com")
+
+    yield client
+
+    client.session.close()
+
+#day-28 - fixture for api keys
+#Understand the fixture:
+#1. monkeypatch.setenv() temporarily sets environment variables for the test.
+#2. os.getenv() reads those variables.
+#3. APIClient() receives the credentials.
+#4. The session applies Basic Authentication to its requests.
+#5. yield provides the client to the test.
+#6. client.session.close() closes the session after the test.
+@pytest.fixture
+def basic_auth_client(monkeypatch):
+
+    # Dummy credentials for testing
+    monkeypatch.setenv("API_USERNAME", "testuser")
+    monkeypatch.setenv("API_PASSWORD", "testpass")
+
+    username = os.getenv("API_USERNAME")
+    password = os.getenv("API_PASSWORD")
+
+    client = APIClient(
+        base_url="https://httpbin.org",
+        auth=(username, password)
+    )
 
     yield client
 
