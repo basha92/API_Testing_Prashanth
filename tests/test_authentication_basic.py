@@ -8,6 +8,7 @@ def test_basic_auth_success(api_client):
     #}
 
     #using dummy api key:
+    #this needs to be used with the url: "https://jsonplaceholder.typicode.com"
     headers = {
     "X-API-Key": "dummy_api_key"
     }

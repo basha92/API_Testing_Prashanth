@@ -65,3 +65,13 @@ def basic_auth_client(monkeypatch):
 
     client.session.close()
 
+#for patient details practice:
+@pytest.fixture
+def patient_api_client():
+    client = APIClient(
+        base_url="https://api.qaautomationlabs.com"
+    )
+
+    yield client
+
+    client.session.close()
