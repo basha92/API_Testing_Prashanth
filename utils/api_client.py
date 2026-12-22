@@ -2,7 +2,7 @@ import requests
 
 class APIClient:
     #BASE_URL = "https://jsonplaceholder.typicode.com"
-    TIMEOUT = 10
+    TIMEOUT = 5
     #auth=None - Accepts optional Basic Authentication credentials
     #headers=None - Accepts optional session headers
     #self.session.auth - Applies Basic Authentication to session requests
