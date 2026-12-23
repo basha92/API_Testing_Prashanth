@@ -10,7 +10,7 @@ import requests
 from unittest.mock import Mock
 
 
-def test_patient_api_success(patient_api_client, monkeypatch):
+def test_mock_response(patient_api_client, monkeypatch):
 
     mock_response = Mock()
     mock_response.status_code = 400
