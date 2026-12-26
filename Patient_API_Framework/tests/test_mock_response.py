@@ -10,11 +10,46 @@ import requests
 from unittest.mock import Mock
 
 
-def test_mock_response(patient_api_client, monkeypatch):
+@pytest.mark.parametrize(
+    "status_code, response_body",
+    [
+        (
+            200,
+            {
+                "data": [
+                    {
+                        "id": 1,
+                        "name": "John",
+                        "status": "Active"
+                    }
+                ]
+            }
+        ),
+        (
+            400,
+            {"error": "Invalid request"}
+        ),
+        (
+            404,
+            {"error": "Patient not found"}
+        ),
+        (
+            500,
+            {"error": "Internal server error"}
+        )
+    ]
+)
+def test_patient_api_mock_response(
+    patient_api_client,
+    monkeypatch,
+    status_code,
+    response_body
+):
 
     mock_response = Mock()
-    mock_response.status_code = 400
-    mock_response.json.return_value = {
+    mock_response.status_code = status_code
+    mock_response.json.return_value = response_body
+    #{
         #"data": [
         #    {
         #        "id": 1,
@@ -23,8 +58,8 @@ def test_mock_response(patient_api_client, monkeypatch):
         #    }
         #]
 
-        "data": [ ]
-    }
+        #"data": [ ]
+    #}
 
     def mock_get(*args, **kwargs):
         return mock_response
@@ -37,6 +72,9 @@ def test_mock_response(patient_api_client, monkeypatch):
 
     response = patient_api_client.get("/v1/patients")
 
-    assert response.status_code == 400
-    assert "data" in response.json()
-    assert len(response.json()["data"]) == 0
+    #assert response.status_code == 400
+    #assert "data" in response.json()
+    #assert len(response.json()["data"]) == 0
+
+    assert response.status_code == status_code
+    assert response.json() == response_body
