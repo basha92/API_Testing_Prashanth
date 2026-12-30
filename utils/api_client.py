@@ -46,13 +46,14 @@ class APIClient:
         
         return response
 
-    def put(self, endpoint, data):
+    def put(self, endpoint, data, headers = None):
 
         url = f"{self.base_url}/{endpoint.lstrip('/')}"  #just pass the end point while calling the function
 
         response = self.session.put(
             url,
             json=data,
+            headers=headers,
             timeout=self.TIMEOUT)
         
         return response
@@ -68,12 +69,13 @@ class APIClient:
         return response
 
     #day 26 - patch
-    def patch(self, endpoint, data):
-        url = f"{self.base_url}/{endpoint}"
+    def patch(self, endpoint, data, headers = None):
+        url = f"{self.base_url}/{endpoint.lstrip('/')}"
 
         response = self.session.patch(
             url,
             json=data,
+            headers = headers,
             timeout=self.TIMEOUT
         )
 
