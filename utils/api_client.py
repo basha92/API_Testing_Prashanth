@@ -34,13 +34,14 @@ class APIClient:
         
         return response
 
-    def post(self, endpoint, data):
+    def post(self, endpoint, data, headers=None):
 
         url = f"{self.base_url}/{endpoint.lstrip('/')}"  #just pass the end point while calling the function
 
         response = self.session.post(
             url,
             json=data,
+            headers= headers,
             timeout=self.TIMEOUT)
         
         return response
